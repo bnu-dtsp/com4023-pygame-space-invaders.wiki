@@ -1,7 +1,7 @@
 Welcome to the Pygame-Space-Invaders wiki!
 
 # Contents
-[[Meeting Logs]]
+[[Meeting Logs]]  
 [[Additional Features]]  
 ## Documentation
 [[Requirement 1]] - Aliens  
