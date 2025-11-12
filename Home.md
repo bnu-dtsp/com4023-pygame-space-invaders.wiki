@@ -4,6 +4,6 @@ Welcome to the Pygame-Space-Invaders wiki!
 [[Meeting Logs]]  
 [[Additional Features]]  
 ## Documentation
-[[Requirement 1]] - Aliens  
-[[Requirement 2]] - Player  
-[[Requirement 3]] - Barrier  
+[[Requirement #1]] - Aliens  
+[[Requirement #2]] - Player  
+[[Requirement #3]] - Barrier  
