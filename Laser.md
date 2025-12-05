@@ -1,0 +1,67 @@
+Introduced in [#31](https://github.com/Addy010/Pygame-Space-Invaders/pull/31)
+
+Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/laser.py)
+## Description
+The `Laser` class represents the laser shot from either an alien or the player. This laser 
+
+## Usage
+The `Laser` class has the following parameters:
+```python
+def __init__(
+    self,
+    app: AppContext,
+    source: LaserFiringEntity,  # The entity that fired the laser
+    position: Position,  # The starting position of the laser (make sure to use position.copy() as passed by reference)
+    damage: int,  # The amount of damage dealt by the laser
+    angle: float,  # The angle measured in radians where up is 0
+    speed: int,  # The amount of vertical pixels the laser moves per game tick
+    entity_filter: list[type],  # The list of entities that can be damaged by the laser
+    *groups: pygame.sprite.Group
+):
+```
+
+#### Angle Info
+The angle parameter is used to set the initial angle in radians of the laser. Also, this attribute has a public setter (below) which means the angle can be set retroactively. This could be used for example to implement homing lasers in further levels etc. For vertical only travel, pass `0` for up and `math.pi` for down.
+```python
+@angle.setter
+def angle(self, angle):
+    two_pi = 2 * math.pi
+    if angle < 0:
+        angle -= -two_pi * (angle // -two_pi)
+        angle += two_pi
+    elif angle > two_pi:
+        angle -= two_pi * (angle // two_pi)
+    self._angle = angle
+```
+
+#### Filter Info
+The `filter` parameter should be used to define a list of entities that can be damaged by the laser. This allows the laser to pass through entities that shouldn't be damaged, even if they implement the [[DamageableEntity]] protocol. For example, when an alien fires a laser, it shouldn't damage an alien on a row further down. The `filter` type annotation is `list[type]`, this means that it should contain the classes for the entities that should be damaged, for example `[Alien, Shield]`.
+
+Also a common error that is caused by this is to do with circular imports. For example, the alien lasers should be able to damage players and so the `Player` type is imported in the `alien.py` file as follows:
+```python
+from entities.player import Player
+```
+Also the player laser should be able to damage aliens, so the `Alien` type is imported in the `player.py` file as follows:
+```python
+from entities.aliens.alien import Alien
+```
+When the code is then run an exception is raised due to a circular import issue. This is due to the way python handles imports and it essentially follows these steps:
+1. Python reads the `alien.py` file and sees that the `Player` class is imported
+2. Starts running the `player.py` file and sees that the `Alien` class is imported
+3. Would end up in an infinite loop if Python didn't catch this and raise an exception
+
+Unfortunately there is no real way to avoid this and so instead (although not usually best practice) the class typing should be imported at runtime in the `fire_laser()` method instead. Take the `Alien` class implementation below as an example:
+```python
+def fire_laser(self, angle: float) -> None:
+    """
+    Fires a laser from the alien's position.
+    :param angle: float - the angle of the laser in radians
+    :return:
+    """
+    from entities.player import Player
+    from entities.shield import Shield
+    new_pos = self.position.copy()
+    new_pos.y += 25
+    Laser(self.app, self, new_pos, self.damage, angle, 5, [Player, Shield])
+```
+As the classes are imported at runtime rather than in the initial file read by the interpreter, this circular import issue does not occur.
