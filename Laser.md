@@ -8,6 +8,50 @@ The `Laser` class represents the laser shot from either an alien or the player. 
 > Note:
 > Please see documentation for [[DamageableEntity]] and [[LaserFiringEntity]] as these protocol implementations are required for entities that can be damaged by lasers and can fire lasers respectively
 
+## Class Diagram
+```mermaid
+classDiagram
+    pygame.sprite.Sprite --> AnimatedEntity
+    AnimatedEntity --> Laser
+    class pygame.sprite.Sprite{
+      +pygame.Surface image
+      +pygame.Rect rect
+      
+      +update()
+    }
+    class AnimatedEntity{
+      +list[pygame.Surface] images
+      +int a_interval
+      +bool a_wait
+      +int a_gap
+      +Position position
+      -int current_index
+      -int frame_counter
+      
+      +load_images()
+      +update_image()
+    }
+    class Laser{
+      +AppContext app
+      +int damage
+      +float angle
+      +Position position
+      -LaserFiringEntity source
+      -int speed 
+      -list[type] entity_filter
+      -tuple[float, float] diff_vector
+      -Position base_position
+      -bool dying
+      
+      +check_collision()
+      +explode()
+      -rotate_entity()
+      -check_border_collision()
+      -check_entity_collision()
+    }
+      
+```
+
 ## Usage
 The `Laser` class has the following parameters:
 ```python
