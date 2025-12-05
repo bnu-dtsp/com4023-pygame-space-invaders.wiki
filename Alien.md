@@ -1,4 +1,4 @@
-> First added \
+> First added [#12](https://github.com/Addy010/Pygame-Space-Invaders/pull/12)\
 > Source code: [LINK](url)
 
 ## Description
