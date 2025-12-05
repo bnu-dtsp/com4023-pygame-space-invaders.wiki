@@ -2,6 +2,8 @@
 > Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/helpers/entity_protocols.py#18)
 ## Description
 The `LaserFiringEntity` protocol is used to establish any sprite that can fire a laser. This protocol is used to ensure that all sprites that can fire lasers have a consistent implementation.
+> Note:
+> See [[Laser]] documentation for details on how to instantiate and use the laser class.
 
 ## Implementation
 To implement `LaserFiringEntity` there are a couple of requirements. First it needs to be inherited by the class like below:
@@ -16,8 +18,12 @@ def fire_laser(self, angle: float) -> None:
     :param angle: float - the angle of the laser in radians
     :return:
     """
+    from entities.player import Player
+    from entities.shield import Shield
     new_pos = self.position.copy()
     new_pos.y += 25
     Laser(self.app, self, new_pos, self.damage, angle, 5, [Player, Shield])
 ```
+> Note: for details on why the `Player` and `Shield` classes are imported at runtime in this method, see [here](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Laser#circular-import-issue)
+
 Once this is implemented, the entity should now be able to fire a laser whenever this method is called.
