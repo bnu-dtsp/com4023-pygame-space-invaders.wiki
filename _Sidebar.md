@@ -7,7 +7,7 @@
 * [[Requirement #2]]
 * [[Requirement #3]]
 
-**[[ApplicationStructure]]**
+**[[Application Structure]]**
 
 **[[Documentation]]**
 * [[Entities]]
