@@ -63,7 +63,7 @@ classDiagram
 ```
 
 ## Usage
-As mentioned above this class should be used as a base for child classes defining types of alien. The initialiser for the base class is below:
+This entity has been turned into a package, this means despite each alien type being in a different file, they can be imported with one statement as detailed later. As mentioned above this class should be used as a base for child classes defining types of alien. The initialiser for the base class is below:
 ```python
 def __init__(
     self,
@@ -82,8 +82,31 @@ Many of these attributes can be defined per subclass easing the instantiation of
 def __init__(self, app: AppContext, position: Position, moving_right: bool, *groups: pygame.sprite.Group):
     super().__init__(app, 40, 5, "weak", 0, position, moving_right, *groups)
 ```
+
+#### Package Details
+The alien classes have been turned into a package by placing an `__init__.py` file in the `aliens` directory. This file also defines the weak, medium and strong alien classes so that these can be imported all as part of the `aliens` package. For example, this syntax can import all 3 alien types...
+```python
+from entities import aliens
+# Instantiation:
+# aliens.Weak(...)
+# aliens.Medium(...)
+# aliens.Strong(...)
+```
+As opposed to this syntax...
+```python
+from entities.aliens.alien_weak import AlienWeak
+from entities.aliens.alien_medium import AlienMedium
+from entities.aliens.alien_strong import AlienStrong
+# Instantiation:
+# AlienWeak(...)
+# AlienMedium(...)
+# AlienStrong(...)
+```
+
 As a result of this structure, aliens can be defined like below:
 ```python
+from entities import aliens 
+
 # Weak alien at position (50, 100) with movement beginning in the right direction
-WeakAlien(self.app, Position(50, 100), True)
+aliens.Weak(self.app, Position(50, 100), True)
 ```
