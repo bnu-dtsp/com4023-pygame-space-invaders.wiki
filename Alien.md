@@ -1,5 +1,5 @@
-> First added [#12](https://github.com/Addy010/Pygame-Space-Invaders/pull/12)\
-> Source code: [LINK](url)
+> Introduced in [#12](https://github.com/Addy010/Pygame-Space-Invaders/pull/12)\
+> Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/aliens/alien.py)
 
 ## Description
 The `Alien` class represents each alien entity and is the base class for all three of the subclasses `WeakAlien`, `MediumAlien`, `StrongAlien`. This base class is not meant to be instantiated itself and instead the three subclasses should be used. These subclasses predefine different parameters to ensure each type of alien has the correct configuration.
