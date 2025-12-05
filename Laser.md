@@ -1,8 +1,12 @@
-Introduced in [#31](https://github.com/Addy010/Pygame-Space-Invaders/pull/31)
-
-Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/laser.py)
+> Introduced in [#31](https://github.com/Addy010/Pygame-Space-Invaders/pull/31)\
+> Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/laser.py)
 ## Description
-The `Laser` class represents the laser shot from either an alien or the player. This laser 
+The `Laser` class represents the laser shot from either an alien or the player. This laser travels in the direction given until it hits an entity that satisfies both of the below:
+* Conforms to the [[DamageableEntity]] protocol
+* Is an instance (or child class) of any class in the `filter` list parameter
+
+> Note:
+> Please see documentation for [[DamageableEntity]] and [[LaserFiringEntity]] as these protocol implementations are required for entities that can be damaged by lasers and can fire lasers respectively
 
 ## Usage
 The `Laser` class has the following parameters:
