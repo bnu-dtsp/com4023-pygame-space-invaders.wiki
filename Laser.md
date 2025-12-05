@@ -41,7 +41,8 @@ def angle(self, angle):
 #### Filter Info
 The `filter` parameter should be used to define a list of entities that can be damaged by the laser. This allows the laser to pass through entities that shouldn't be damaged, even if they implement the [[DamageableEntity]] protocol. For example, when an alien fires a laser, it shouldn't damage an alien on a row further down. The `filter` type annotation is `list[type]`, this means that it should contain the classes for the entities that should be damaged, for example `[Alien, Shield]`.
 
-Also a common error that is caused by this is to do with circular imports. For example, the alien lasers should be able to damage players and so the `Player` type is imported in the `alien.py` file as follows:
+#### Circular Import Issue 
+A common error that is caused by this is to do with circular imports. For example, the alien lasers should be able to damage players and so the `Player` type is imported in the `alien.py` file as follows:
 ```python
 from entities.player import Player
 ```
