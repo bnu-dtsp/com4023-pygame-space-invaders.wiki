@@ -54,7 +54,7 @@ Unfortunately there is no real way to avoid this and so instead (although not us
 ```python
 def fire_laser(self, angle: float) -> None:
     """
-    Fires a laser from the alien's position.
+    Fires a laser from 25px below the alien's position.
     :param angle: float - the angle of the laser in radians
     :return:
     """
