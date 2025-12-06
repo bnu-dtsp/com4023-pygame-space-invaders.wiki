@@ -64,5 +64,5 @@ If there is a requirement to change the animation frames in runtime, the `load_i
 def load_images(self, image_names: list[str], size: tuple[float, float], rotation: float = 0):
 ```
 > **IMPORTANT**\
-> After this method has been called, make sure the attribute `self.current_index` is set to 0. Otherwise an index error could occur.
-> The only exception to this rule is when you are sure that the existing number of frames is the same as the new ones, this functionality > can be used to 'hotswap' the animation if needed (e.g. changing colour)
+> After this method has been called, make sure the attribute `self.current_index` is set to 0, otherwise an index error could occur.
+> The only exception to this rule is when you are sure that the existing number of frames is the same as the new ones, this functionality can be used to 'hotswap' the animation if needed (e.g. changing colour)
