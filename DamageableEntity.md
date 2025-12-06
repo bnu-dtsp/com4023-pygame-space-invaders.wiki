@@ -1,5 +1,7 @@
 > Introduced in [#31](https://github.com/Addy010/Pygame-Space-Invaders/pull/31)\
-> Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/helpers/entity_protocols.py#L12)
+> Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/helpers/entity_protocols.py#L12)\
+> Author: [@Addy010](https://github.com/Addy010)
+
 ## Description
 The `DamageableEntity` protocol is used to establish any sprite that can take damage from a collision with a laser. This protocol is used to ensure that all sprites that can take damage have a consistent implementation to avoid errors in the collision logic of the laser.
 
