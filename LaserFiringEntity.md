@@ -1,5 +1,7 @@
 > Introduced in [#31](https://github.com/Addy010/Pygame-Space-Invaders/pull/31)\
-> Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/helpers/entity_protocols.py#18)
+> Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/helpers/entity_protocols.py#18)\
+> Author: [@Addy010](https://github.com/Addy010)
+
 ## Description
 The `LaserFiringEntity` protocol is used to establish any sprite that can fire a laser. This protocol is used to ensure that all sprites that can fire lasers have a consistent implementation.
 > Note:
