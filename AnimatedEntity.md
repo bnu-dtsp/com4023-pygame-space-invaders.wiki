@@ -1,5 +1,6 @@
 > Introduced in [#23](https://github.com/Addy010/Pygame-Space-Invaders/pull/23)\
-> Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/helpers/animated_entity.py)
+> Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/helpers/animated_entity.py)\
+> Author: [@Addy010](https://github.com/Addy010)
 
 ## Description
 This helper class inherits from `pygame.sprite.Sprite` and includes added functionality to play a series of images in a given directory as an animated entity. This class should not be instantiated directly and instead should be inherited by another class to define additional configuration.
