@@ -116,3 +116,26 @@ def fire_laser(self, angle: float) -> None:
     Laser(self.app, self, new_pos, self.damage, angle, 5, [Player, Shield])
 ```
 As the classes are imported at runtime rather than in the initial file read by the interpreter, this circular import issue does not occur.
+
+#### Fire Rate Limiting
+Another issue that can arise is the rate at which lasers can be fired, especially if fired by the player. Without further restrictions a laser can be fired every frame (so 30 times a second). One way to restrict this is a cooldown counter. When a laser is fired, this cooldown counter would be set to the number of frames you want to wait until another laser can be fired. So for example, if you wanted a maximum of one laser per second, you would set the cooldown counter to 30. This cooldown counter would then be decremented to 0 each time the `update` method of the entity firing the laser is executed. Finally, when firing a laser, a check would be carried out to ensure that the cooldown was at 0 before allowing the action to continue. An example implementation of this is below:
+```python
+class Player(pygame.sprite.Sprite, LaserFiringEntity):
+    def __init__(self, ...):
+        ...
+        self.laser_cooldown = 0  # Initialise cooldown attribute
+    
+    def fire_laser(self, angle):
+        if self.laser_cooldown <= 0:  # Ensure cooldown is 0 before firing
+            from entities.aliens.alien import Alien
+            from entities.shield import Shield
+            new_pos = self.position.copy()
+            Laser(self.app, self, new_pos, self.damage, angle, 5, [Alien, Shield])
+            self.laser_cooldown = 30  # Start cooldown period
+
+    def update(dt):
+        if self.laser_cooldown > 0:
+            self.laser_cooldown -= 1  # Decrement cooldown counter
+        keys = pygame.keys.get_pressed()
+        if keys[pygame.K_SPACE]:
+            self.fire_laser(0)  # Fire laser straight up on enter pressed
