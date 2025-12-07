@@ -24,5 +24,4 @@
 * [[Protocols]]
   * [[DamageableEntity]]
   * [[LaserFiringEntity]]
-* [[Other]]
-  * [[Background]]
+* [[Background]]
