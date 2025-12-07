@@ -101,7 +101,7 @@ When the code is then run an exception is raised due to a circular import issue.
 2. Starts running the `player.py` file and sees that the `Alien` class is imported
 3. Would start reading the `alien.py` file again and end up in an infinite loop if Python didn't catch this and raise an exception
 
-Unfortunately there is no real way to avoid this and so instead (although not usually best practice) the class typing should be imported at runtime in the `fire_laser()` method instead. Take the `Alien` class implementation below as an example:
+Unfortunately there is no real way to avoid this and so instead (although not usually best practice) the class typing should be imported at runtime in the `fire_laser()` method. Take the `Alien` class implementation below as an example:
 ```python
 def fire_laser(self, angle: float) -> None:
     """
