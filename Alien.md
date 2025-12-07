@@ -45,6 +45,8 @@ classDiagram
       +AppContext app
       +Position base_position
       +Position position
+      +AlienHealthBar health_bar
+      +float fire_prob
       -int health
       -int damage 
       -bool is_alive
@@ -54,6 +56,7 @@ classDiagram
       
       +take_damage()
       +fire_laser()
+      +can_fire()
     }
     class WeakAlien {
     }
@@ -71,17 +74,19 @@ def __init__(
     app: AppContext,
     health: int,  # The health value of the alien
     damage: int,  # The amount of damage each laser inflicts
+    fire_prob: float,  # The probability that a laser is fired each tick (between 0 and 1)
     image_dir: str,  # The directory containing the animation frames
     a_gap: int,  # The gap between each animation cycle
     position: Position,  # The base position of the alien
     moving_right: bool,  # Initial movement direction
+    array_pos: tuple[int, int]  # The position of the alien in the app.aliens array (row, column)
     *groups: pygame.sprite.Group
 ):
 ```
-Many of these attributes can be defined per subclass easing the instantiation of each individual alien. For example, the initialiser for the `WeakAlien` class is below and `health`, `damage`, `image_dir` and `a_gap` attributes have been passed by the subclass.
+Many of these attributes can be defined per subclass easing the instantiation of each individual alien. For example, the initialiser for the `WeakAlien` class is below and `health`, `damage`, `fire_prob`, `image_dir` and `a_gap` attributes have been passed by the subclass.
 ```python
-def __init__(self, app: AppContext, position: Position, moving_right: bool, *groups: pygame.sprite.Group):
-    super().__init__(app, 40, 5, "weak", 0, position, moving_right, *groups)
+def __init__(self, app: AppContext, position: Position, moving_right: bool, array_pos: tuple[int, int], *groups: pygame.sprite.Group):
+    super().__init__(app, 40, 5, 0.004, "weak", 0, position, moving_right, array_pos, *groups)
 ```
 
 #### Package Details
@@ -109,5 +114,5 @@ As a result of this structure, aliens can be defined like below:
 from entities import aliens 
 
 # Weak alien at position (50, 100) with movement beginning in the right direction
-aliens.Weak(self.app, Position(50, 100), True)
+aliens.Weak(self.app, Position(50, 100), True, (0, 0))
 ```
