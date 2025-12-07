@@ -138,4 +138,4 @@ class Player(pygame.sprite.Sprite, LaserFiringEntity):
             self.laser_cooldown -= 1  # Decrement cooldown counter
         keys = pygame.keys.get_pressed()
         if keys[pygame.K_SPACE]:
-            self.fire_laser(0)  # Fire laser straight up on enter pressed
+            self.fire_laser(0)  # Fire laser straight up on space bar pressed
