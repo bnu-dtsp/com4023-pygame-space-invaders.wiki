@@ -133,7 +133,7 @@ class Player(pygame.sprite.Sprite, LaserFiringEntity):
             Laser(self.app, self, new_pos, self.damage, angle, 5, [Alien, Shield])
             self.laser_cooldown = 30  # Start cooldown period
 
-    def update(dt):
+    def update(self, dt):
         if self.laser_cooldown > 0:
             self.laser_cooldown -= 1  # Decrement cooldown counter
         keys = pygame.keys.get_pressed()
