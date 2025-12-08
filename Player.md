@@ -8,11 +8,13 @@ The `Player` class represents each player entity and is the base class for all t
 ## Class Diagram
 ```mermaid
 classDiagram
+    pygame.sprite.Sprite --> Player
     DamageableEntity --> Player
     LaserFiringEntity --> Player
     Player--> LightShip
     Player--> MediumShip
     Player--> HeavyShip
+
     class pygame.sprite.Sprite{
       +pygame.Surface image
       +pygame.Rect rect
