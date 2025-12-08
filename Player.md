@@ -1,4 +1,4 @@
-> Introduced in [#15](https://github.com/Addy010/Pygame-Space-Invaders/issues/15)\ 
+> Introduced in [#15](https://github.com/Addy010/Pygame-Space-Invaders/issues/15)\
 > Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/player.py)\
 > Author: [@ElectroSpirit](https://github.com/ElectroSpirit)
 
