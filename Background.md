@@ -12,6 +12,8 @@ classDiagram
   Background --> PauseScreen
   Background --> SettingsScreen
   Background --> StartScreen
+  Background --> FailScreen
+  Background --> SuccessScreen
   class Background{
     +AppContext app
     +pygame.sprite.Group stars
@@ -54,6 +56,14 @@ classDiagram
   class StartScreen{
     -start_game()
     -nav_settings()
+    -quit_game()
+  }
+  class FailScreen{
+    -restart_game()
+    -quit_game()
+  }
+  class SuccessScreen{
+    -restart_game()
     -quit_game()
   }
 ```
