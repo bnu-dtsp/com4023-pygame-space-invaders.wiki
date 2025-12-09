@@ -30,7 +30,6 @@
 * [[GUI]]
   * [[Widgets]]
     * [[Buttons]]
-    * [[ChoiceButton]]
     * [[Text]]
   * [[Background]]
   * [[GameScreen]]
