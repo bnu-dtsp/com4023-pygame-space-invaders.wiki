@@ -1,6 +1,6 @@
 > Implemented in [#10](https://github.com/Addy010/Pygame-Space-Invaders/pull/10)\
 > Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/gui/background.py)\
-> Author: [@ElectroSpirit](https://github.com/ElectroSpirit)
+> Code Author: [@ElectroSpirit](https://github.com/ElectroSpirit)
 
 ## Description
 PLACEHOLDER
