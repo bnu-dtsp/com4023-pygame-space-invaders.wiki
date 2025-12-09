@@ -12,7 +12,7 @@ The `StartScreen` is the first screen that appears when opening the application.
 ```mermaid
 classDiagram
   direction LR
-  Background --> SettingsScreen
+  Background --> StartScreen
   class Background{
     +AppContext app
     +pygame.sprite.Group stars
@@ -22,13 +22,12 @@ classDiagram
     +setup()
     +update()
   }
-  class SettingsScreen{
-    +ChoiceButtonGroup mode_choices
-
-    -choice_selected()
-    -main_menu()
+  class StartScreen{
+    -start_game()
+    -nav_settings()
+    -quit_game()
   }
 ```
 
 ## Usage
-To initialise the class the only parameter that needs parsing in is the `AppContext`, the important thing to remember is to call the `SettingsScreen.setup()` method before displaying the screen. This behaviour should be handled automatically when using the [[ScreenOption]] enum in combination with the `.set_current_screen()` method.
+To initialise the class the only parameter that needs parsing in is the `AppContext`, the important thing to remember is to call the `StartScreen.setup()` method before displaying the screen. This behaviour should be handled automatically when using the [[ScreenOption]] enum in combination with the `.set_current_screen()` method.
