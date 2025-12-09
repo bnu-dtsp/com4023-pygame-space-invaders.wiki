@@ -1,6 +1,6 @@
 > Introduced in [#15](https://github.com/Addy010/Pygame-Space-Invaders/issues/15)\
 > Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/player.py)\
-> Author: [@ElectroSpirit](https://github.com/ElectroSpirit)
+> Code author: [@ElectroSpirit](https://github.com/ElectroSpirit)
 
 ## Description
 The `Player` class represents each player entity and is the base class for all three of the subclasses `LightShip`, `MediumShip`, `HeavyShip`.
