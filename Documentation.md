@@ -24,7 +24,6 @@ Below is the documentation for all aspects of the application:
 **[[GUI]]**
   * [[Widgets]]
     * [[Buttons]]
-    * [[ChoiceButton]]
     * [[Text]]
   * [[Background]]
   * [[GameScreen]]
