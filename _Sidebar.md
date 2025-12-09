@@ -9,6 +9,8 @@
 
 **[[Application Structure]]**
 
+**[[Testing]]**
+
 **[[Documentation]]**
 * [[Entities]]
   * [[Alien]]
@@ -38,5 +40,3 @@
   * [[SettingsScreen]]
   * [[FailScreen]]
   * [[SuccessScreen]]
-
-**[[Testing]]**
