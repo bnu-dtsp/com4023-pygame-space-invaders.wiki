@@ -1,20 +1,35 @@
 Below is the documentation for all aspects of the application:
 
 **[[Entities]]**
-* [[Alien]]
-* [[Player]]
-* [[Shield]]
-* [[Laser]]
+  * [[Alien]]
+  * [[AlienHealthBar]]
+  * [[Player]]
+  * [[Shield]]
+  * [[Laser]]
 
 **[[Helper Classes]]**
-* [[AppContext]]
-* [[AlienDistributor]]
-* [[AnimatedEntity]]
-* [[Position]]
+  * [[AppContext]]
+  * [[AlienDistributor]]
+  * [[AnimatedEntity]]
+  * [[Position]]
 
 **[[Protocols]]**
-* [[DamageableEntity]]
-* [[LaserFiringEntity]]
+  * [[DamageableEntity]]
+  * [[LaserFiringEntity]]
 
-**[[Other]]**
-* [[Background]]
+**[[Enums]]**
+  * [[GameMode]]
+  * [[ScreenOption]]
+
+**[[GUI]]**
+  * [[Widgets]]
+    * [[Buttons]]
+    * [[ChoiceButton]]
+    * [[Text]]
+  * [[Background]]
+  * [[GameScreen]]
+  * [[StartScreen]]
+  * [[PauseScreen]]
+  * [[SettingsScreen]]
+  * [[FailScreen]]
+  * [[SuccessScreen]]
