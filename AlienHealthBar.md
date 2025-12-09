@@ -1,6 +1,6 @@
 > Introduced in [#36](https://github.com/Addy010/Pygame-Space-Invaders/pull/36)\
 > Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/aliens/alien_health_bar.py)\
-> Author: [@Addy010](https://github.com/Addy010)
+> Code Author: [@Addy010](https://github.com/Addy010)
 
 ## Description
 The `AlienHealthBar` class is used to represent the health of the attached alien. It is designed to only appear when the health of the alien falls below 100% and is colour coded to show the level of health. The colour scale is as follows
