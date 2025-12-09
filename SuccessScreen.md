@@ -9,7 +9,7 @@ The `SuccessScreen` is triggered when the player kills the final alien, winning 
 ```mermaid
 classDiagram
   direction LR
-  Background --> FailScreen
+  Background --> SuccessScreen
   class Background{
     +AppContext app
     +pygame.sprite.Group stars
