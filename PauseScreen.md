@@ -12,7 +12,7 @@ The `PauseScreen` allows the user to restart and exit the game during play, eith
 ```mermaid
 classDiagram
   direction LR
-  Background --> SettingsScreen
+  Background --> PauseScreen
   class Background{
     +AppContext app
     +pygame.sprite.Group stars
