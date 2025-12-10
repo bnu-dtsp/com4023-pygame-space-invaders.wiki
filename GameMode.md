@@ -3,7 +3,7 @@
 > Author: [@Addy010](https://github.com/Addy010)
 
 ## Description
-The `GameMode` enumeration is used to define which of the three difficulties (player types) the game runs with: easy, medium or hard. Using an enum for this means that you can save time writing safety checks to ensure that the difficulty is a valid type, and instead only have to check which of the three types it is. When the game starts, the default game mode is medium, this can then be changed in the [[SettingsScreen]]
+The `GameMode` enumeration is used to define which of the three difficulties (player types) the game runs with: easy, medium or hard. Using an enum for this means that you can save time writing safety checks to ensure that the difficulty is a valid type, and instead only have to check which of the three types it is. When the game starts, the default game mode is medium, this can then be changed in the [[SettingsScreen]].
 
 ## Enum
 ```python
