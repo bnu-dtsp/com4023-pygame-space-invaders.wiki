@@ -14,7 +14,7 @@
 **[[Documentation]]**
 * [[Entities]]
   * [[Alien]]
-  * [[AlienHealthBar]]
+  * [[HealthBar]]
   * [[Player]]
   * [[Shield]]
   * [[Laser]]
