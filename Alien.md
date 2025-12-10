@@ -27,6 +27,7 @@ classDiagram
       +bool a_wait
       +int a_gap
       +Position position
+      +pygame.Mask mask
       -int current_index
       -int frame_counter
       
