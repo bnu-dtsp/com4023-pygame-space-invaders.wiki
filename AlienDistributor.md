@@ -1,6 +1,6 @@
 > Introduced in [#23](https://github.com/Addy010/Pygame-Space-Invaders/pull/23)\
 > Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/helpers/alien_distributor.py)\
-> Author: [@Addy010](https://github.com/Addy010)
+> Code author: [@Addy010](https://github.com/Addy010)
 
 ## Description
 The `AlienDistributor` class is used to lay out the [[Alien]] entities on the main window. It allows the three alien types (`AlienWeak`, `AlienMedium` and `AlienStrong`), to be laid out using a given ratio. These are laid out with weaker aliens at the bottom, moving up to stronger aliens at the top, with placement beginning from the outer edges of each row.
