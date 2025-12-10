@@ -1,6 +1,6 @@
 > Introduced in [#17](https://github.com/Addy010/Pygame-Space-Invaders/pull/17)\
 > Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/app_context.py)\
-> Author: [@Addy010](https://github.com/Addy010)
+> Code author: [@Addy010](https://github.com/Addy010)
 
 ## Description
 This is the central class for the whole application. It stores global variables as well as manages app run state and registers event listeners. The class should be instantiated once at the beginning of the program and passed throughout the application to ensure all objects are kept in sync.
@@ -15,16 +15,25 @@ classDiagram
     +bool running
     +Clock clock
     +pygame.Surface surface
-    +pygame.sprite.Group sprites
     +list[list[Alien]] aliens
-    +pygame.sprite.Group damageableEntities
-    +Background background
+    +float alien_move_speed
+    +float alien_move_speed_queue
+    +int max_alien_lasers
+    +ScreenOption current_screen
+    +GameScreen game_screen
+    +PauseScreen pause_screen
+    +SettingsScreen settings_screen
+    +GameMode game_mode
+    -dict[ScreenOption, dict[int, list[Callable[[pygame.event.Event, "AppContext"], None]]]] event_handlers
 
+    +get_current_screen()
+    +set_current_screen()
     +start()
     +stop()
     +add_listener()
     +clear_listeners()
     +handle_event()
+    -setup_event_handlers()
   }
 ```
 
