@@ -1,6 +1,6 @@
 > Implemented in [#12](https://github.com/Addy010/Pygame-Space-Invaders/pull/12)\
 > Source Code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/helpers/position.py)\
-> Author: [@Addy010](https://github.com/Addy010)
+> Code author: [@Addy010](https://github.com/Addy010)
 
 ## Description
 This helper is used to keep consistency for coordinates throughout the application. It also means that positions can be passed by reference to other objects, rather than by value. This allows different entities and helpers to keep positions in sync without repeatedly passing the data between them.
