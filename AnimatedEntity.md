@@ -12,6 +12,7 @@ classDiagram
     class pygame.sprite.Sprite{
       +pygame.Surface image
       +pygame.Rect rect
+      +pygame.Mask mask
       
       +update()
     }
