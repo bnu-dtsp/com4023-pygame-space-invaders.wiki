@@ -1,6 +1,6 @@
 > Introduced in [#31](https://github.com/Addy010/Pygame-Space-Invaders/pull/31)\
 > Source code: [LINK](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/laser.py)\
-> Code author: [@Addy010](https://github.com/Addy010)
+> Code author: [@Addy010](https://github.com/Addy010), [@ElectroSpirit](https://github.com/ElectroSpirit)
 
 ## Description
 The `Laser` class represents the laser shot from either an alien or the player. This laser travels in the direction given until it hits an entity that satisfies both of the below:
