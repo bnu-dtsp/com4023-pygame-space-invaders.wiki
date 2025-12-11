@@ -4,7 +4,7 @@ To test our game we used a combination of white box testing, and automated unit 
 We did a lot of testing ourselves, doing run throughs of the game, navigating through menus and attempting to do unexpected behaviours to check that the code was robust. We did these tests individually as it meant that there was more chance of people finding issues if everyone checked everything. Ideally we would also have liked to have used some black box testing, but due to the time constraints of the project we were unfortunately unable to do this.
 
 ## Unit Tests
-There are 22 unit tests in total (all using the python built in unit test library), ranging across the following test classes:
+There are 27 unit tests in total (all using the python built in unit test library), ranging across the following test classes:
 * TestAlienObject
 * TestPlayerObjects
 * TestLaserObject
