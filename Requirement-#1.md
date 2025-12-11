@@ -47,3 +47,8 @@ As part of my requirement I created the following entities, helper classes and p
 > Note: although python does not have defined enumerations like in other languages, versions from [Python 3.4](https://docs.python.org/3/library/enum.html) onwards can make classes that mimic enums using new typing implementations
 - [[GameMode]]
 - [[ScreenOption]]
+
+## Attributions
+As part of my requirement I used the following online resources:
+* [Flat Icon](https://www.flaticon.com/icon-fonts-most-downloaded) - I got the pause icon from here
+* [Sketchfab](https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fsketchfab.com%2F3d-models%2Fspace-invaders-extra-aliens-pixel-voxel-50da80cee498439eb9484fcf97227359&ved=0CBoQjhxqFwoTCNiO4oOBtpEDFQAAAAAdAAAAABAI&opi=89978449) - Although I made all of the alien animations myself by creating multiple frames in Adobe Illustrator, I got inspiration for the base designs from this model
