@@ -6,6 +6,7 @@ We did a lot of testing ourselves, doing run throughs of the game, navigating th
 ## Unit Tests
 There are 22 unit tests in total (all using the python built in unit test library), ranging across the following test classes:
 * TestAlienObject
+* TestPlayerObjects
 * TestLaserObject
 * TestFailScreen
 * TestGameScreen
