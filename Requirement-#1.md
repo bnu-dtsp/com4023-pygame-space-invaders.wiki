@@ -17,6 +17,9 @@ I created these sub issues to be followed in chronological order, building on th
 
 Each issue constituted a separate pull request to help differentiate the code changes into self contained chunks that had a specific purpose. This followed an agile inspired methodology, as each pull request continued on from the last and they all contained functioning code.
 
+#### Alien implementation
+For the alien's, I decided to create a single base class which was the parent to three sub-classes for each alien type. This structure ensured very little code was repeated, while still providing customisability to each child class. For further details on the alien implementation, see [[here|Alien]].
+
 #### Failures
 Unfortunately, due to time constraints, I did have to cancel plans to add sound effects to the aliens. My plan was to have sounds registered for certain events such as taking damage, dying, and shooting a laser. However, I had to prioritise more important parts of the implementation, and to ensure they were built to a sufficient quality, I decided to close this issue as not planned.  
 
