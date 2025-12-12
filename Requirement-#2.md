@@ -139,9 +139,15 @@ I personally faced a few challenges, because although I had prior experience wit
 
 ## Files I worked on
 
-I created the original initialisation and background page, which included randomised star generation background for the game. This was later was edited by everyone as our programme and programme requirements grew. This is currently split between the [background file](gui/background.py), and the [star sprite file](entities/star.py).
+I created the original initialisation and background page, which included randomised star generation background for the game. This was later was edited by everyone as our programme and programme requirements grew. This is currently split between the [background file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Background), and the [star sprite file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Star).
 
-I created the [player file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Player), containing information for player class, and the [ship file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Player), containing the three subclasses for player. For player unit tests, I created the [test_player_objects file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Testing). Additionally, player failure and player success tests I created within the [test_fail_screen file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Testing) and [test_success_screen file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Testing), as setting screen is what indicates a player death or success, so was the most relevant and meant the least code repetition to put in this file. For laser code related to my requirement, specifically collision detection from player to alien within the [laser file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Laser), I worked in pair programming with Addy. I also created the function which plays sound files, which could be used elsewhere.
+I created the [player file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Player), containing information for player class, and the [ship file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Player), containing the three subclasses for player. 
+
+For player unit tests, I created the [test_player_objects file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Testing). Additionally, player failure and player success tests I created within the [test_fail_screen file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Testing) and [test_success_screen file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Testing), as setting screen is what indicates a player death or success, so was the most relevant and meant the least code repetition to put in this file. 
+
+For laser code related to my requirement, specifically collision detection from player to alien within the [laser file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Laser), I worked in pair programming with Addy. 
+
+I also created the function which plays sound files, which could be used elsewhere.
 
 
 ## Attributions
