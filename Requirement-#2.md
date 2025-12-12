@@ -40,7 +40,6 @@ My general implementation plan for player was as follows:
 - Respawn / reset health and lives
 - Add sound affects
 
-For further details on the alien implementation, see here. CHANGEEGEGEGGE
 
 ## Challenges
 Initially, I implemented bi-directional movement for the player, including normalising speed for diagonal movement. This consumed time, especially when trying to factor in player to barrier collision. This was working, however, I faced issues with preventing player movement past the shield in one direction only. I implemented both collision detection with information of which side of shield was hit by making a new Rect of the intersection, and also based on direction of prior player movement. I could stop player moving, however the most successful option required a large rebound effect, which caused too glitchy an appearance. Other methods attempted caused unexpected player movement. I decided to make the player move only along the x axis, as is in the traditional space invaders game, both due to time constrains and to make the game more authentic to the original. Given as we created code from scratch rather than from a codebase, this decision allowed me more time to work on other features, such as adding sound affects to the player.
@@ -52,7 +51,7 @@ I personally faced a few challenges, because although I had prior experience wit
 
 I created the original initialisation and background page, which included randomised star generation background for the game. This was later was edited by everyone as our programme and programme requirements grew. This is currently split between the [background file](gui/background.py), and the [star sprite file](entities/star.py).
 
-I created the player file, containing information for player class, and the ship file, containing the three subclasses for player. For player unit tests, I created the test_player_objects file. Additionally, player failure and player success tests I created within the background file, as the background screen EHRHHEHEHE is what indicated a player death or success, so was the most relevant and meant the least code repetition to put in this file. For laser code related to my requirement, specifically collision detection from player to alien, I worked in pair programming with Addy. I also created the function which plays sound files, which could be used elsewhere.
+I created the [player file](assets/player.py), containing information for player class, and the [ship file](assets/ship.py), containing the three subclasses for player. For player unit tests, I created the [test_player_objects file](tests/test_player_objects.py). Additionally, player failure and player success tests I created within the [test_fail_screen file](tests/test_fail_screen.py) and [test_success_screen file](tests/test_success_screen.py), as setting screen is what indicates a player death or success, so was the most relevant and meant the least code repetition to put in this file. For laser code related to my requirement, specifically collision detection from player to alien within the [laser file](entities/laser.py), I worked in pair programming with Addy. I also created the function which plays sound files, which could be used elsewhere.
 
 
 ## Attributions
