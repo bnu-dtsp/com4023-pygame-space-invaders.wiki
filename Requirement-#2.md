@@ -1,4 +1,4 @@
-> Author: [@ElectroSpirit](https://github.com/ElectroSpirit)
+Author: Caitlin
 
 ## Requirement
 The defender (player) should be able to shoot multiple bullets continuously. Implement collision detection so that invaders are destroyed when successfully shot by the player, and that the player loses a life and respawns (until run out of lives) when shot by an invader.
@@ -24,96 +24,6 @@ I closed creation of player laser, due to it being a duplicate issue. Due to tim
 - [Player lives and death graphics - duplicate and removed feature](https://github.com/Addy010/Pygame-Space-Invaders/issues/51)
 
 ## Testing
-**Unit Testing: Player Class**
-
-This section documents the automated unit tests written for the Player class. All tests use Python’s built-in unittest framework..
-
-Test File: test_player_objects.py
-
-The test suite ensures that the Player class behaves correctly in terms of:
-- data validation when creating a new instance / object construction integrity
-- movement and firing behaviour
-- health/lives management
-
-
-**Test Setup**
-
-Before each test, a clean application context is created:
-
-> self.app = AppContext("Test Environment", 500, 200)
-
-Default (“expected normal”) arguments for speed, health, lives, damage, and sprite image are also defined in setUp() for reuse across tests, which helps standardise results.
-
-
-**Testing Constructor Validation**
-
-> def test_invalid_constructor_args(self):
-
-The Player class contains validation logic in its property setters to ensure that invalid values (negative numbers, overly high numbers) do not cause unstable behaviour. Invalid speed, health, lives, and damage values are tested.
-
-Expected Behaviour: If a constructor receives invalid arguments, the Player object should automatically set the values to 0, as defined by the property setters.
-
-_Example Test_
-
-> speed1 = Player(self.app, -25, ...)
-
-> self.assertEqual(speed1.speed, 0)
-
-If speed is set to 0, test passes. Otherwise, test fails. This shows the setter is correctly validating data entry of negative numbers.
-
-
-**Testing Player Initialization and Death Structure**
-
-> def test_player_death(self):
-
-This test currently verifies initial health assignment and lays groundwork for future tests involving loosing lives, resetting health, and switching to fail screen. Due to location reasons, full player death tests (ie, switching to death screen) is housed within the test_fail_screen.py file.
-
-_Example Test_
-
-> player = Player(self.app, self.dSpeed, self.dHealth, ...)
-> self.assertEqual(player.health, self.dHealth)
-
-
-**Testing Laser Firing and Cooldown**
-
-> def test_player_fire_laser(self):
-
-Ensures that the Player’s fire_laser() method successfully creates a laser, and also initiates the firing cooldown system. This prevents player from firing at every frame.
-
-_Example Test (after instance creation)_
-
-> player.fire_laser(1.5)
-> self.assertGreater(player.laser_cooldown, 0)
-
-
-**Testing Player Success**
-
-> def test_success_case(self):
-
-Tests player having killed all aliens, and success screen displaying.
-
-_Example Test_
-> for row in self.app.aliens:
->     for alien in row:
->         alien.kill()
->     self.update_screen()
->     self.assertEqual(ScreenOption.SUCCESS, self.app.current_screen)
-
-
-**Testing Player Failure**
-
-> def test_fail_case(self):
-
-Tests if player dies when expected, and fail screen displays.
-
-_Example Test_
-
-> self.app.game_screen.player._lives = 0
-> self.app.game_screen.player.take_damage(100, None)
-> self.update_screen()
-> self.assertEqual(ScreenOption.FAIL, self.app.current_screen)
-
-
 
 ## Player implementation
 For the player, I created a player base class. From this I created three sub-classes for different ship types, which would become game modes. This maximised customisability, while reduced code repetition. Additionally, it sorted the code into a more readable format.
@@ -132,22 +42,16 @@ My general implementation plan for player was as follows:
 
 
 ## Challenges
-Initially, I implemented bi-directional movement for the player, including normalising speed for diagonal movement. This consumed time, especially when trying to factor in player to barrier collision. This was working, however, I faced issues with preventing player movement past the shield in one direction only. I implemented both collision detection with information of which side of shield was hit by making a new Rect of the intersection, and also based on direction of prior player movement. I could stop player moving, however the most successful option required a large rebound effect, which caused too glitchy an appearance. Other methods attempted caused unexpected player movement. I decided to make the player move only along the x axis, as is in the traditional space invaders game, both due to time constrains and to make the game more authentic to the original. Given as we created code from scratch rather than from a codebase, this decision allowed me more time to work on other features, such as adding sound affects to the player.
+Initially, I implemented mulit-directional movement for the player, including normalising speed for diagonal movement. This consumed time, especially when trying to factor in player to barrier collision. This was working, however, I faced issues with preventing player movement past the shield in one direction only. I implemented both collision detection with information of which side of shield was hit by making a new Rect of the intersection, and also based on direction of prior player movement. I could stop player moving, however the most successful option required a large rebound effect, which caused too glitchy an appearance. Other methods attempted caused unexpected player movement. I decided to make the player move only along the x axis, as is in the traditional space invaders game, both due to time constrains and to make the game more authentic to the original. Given as we created code from scratch rather than from a codebase, this decision allowed me more time to work on other features, such as adding sound affects to the player.
 
 I personally faced a few challenges, because although I had prior experience with Python and some with pygame, I have no professional or team based experience of best software development practises. As the group members have experience working in a software development team, they were happy to introduce certain features which were new to me. However with their assistance and conducting personal research, I was able to understand more what is included in best practise, and work with some of the features implemented.
 
 
 ## Files I worked on
 
-I created the original initialisation and background page, which included randomised star generation background for the game. This was later was edited by everyone as our programme and programme requirements grew. This is currently split between the [background file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Background), and the [star sprite file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Star).
+I created the original initialisation and background page, which included randomised star generation background for the game. This was later was edited by everyone as our programme and programme requirements grew. This is currently split between the [background file](gui/background.py), and the [star sprite file](entities/star.py).
 
-I created the [player file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Player), containing information for player class, and the [ship file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Player), containing the three subclasses for player. 
-
-For player unit tests, I created the [test_player_objects file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Testing). Additionally, player failure and player success tests I created within the [test_fail_screen file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Testing) and [test_success_screen file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Testing), as setting screen is what indicates a player death or success, so was the most relevant and meant the least code repetition to put in this file. 
-
-For laser code related to my requirement, specifically collision detection from player to alien within the [laser file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Laser), I worked in pair programming with Addy. 
-
-I also created the function which plays sound files, which could be used elsewhere.
+I created the [player file](assets/player.py), containing information for player class, and the [ship file](assets/ship.py), containing the three subclasses for player. For player unit tests, I created the [test_player_objects file](tests/test_player_objects.py). Additionally, player failure and player success tests I created within the [test_fail_screen file](tests/test_fail_screen.py) and [test_success_screen file](tests/test_success_screen.py), as setting screen is what indicates a player death or success, so was the most relevant and meant the least code repetition to put in this file. For laser code related to my requirement, specifically collision detection from player to alien within the [laser file](entities/laser.py), I worked in pair programming with Addy. I also created the function which plays sound files, which could be used elsewhere.
 
 
 ## Attributions
