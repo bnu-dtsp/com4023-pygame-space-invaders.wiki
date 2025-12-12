@@ -74,7 +74,7 @@ Example Test
 > self.assertEqual(player.health, self.dHealth)
 
 
-## Testing Laser Firing and Cooldown
+_Testing Laser Firing and Cooldown_
 
 > def test_player_fire_laser(self):
 
@@ -84,6 +84,33 @@ Example Test (after instance creation)
 
 > player.fire_laser(1.5)
 > self.assertGreater(player.laser_cooldown, 0)
+
+
+_Testing Player Success_
+
+> def test_success_case(self):
+
+Tests player having killed all aliens, and success screen displaying.
+
+Example Test:
+> for row in self.app.aliens:
+>     for alien in row:
+>         alien.kill()
+>     self.update_screen()
+>     self.assertEqual(ScreenOption.SUCCESS, self.app.current_screen)
+
+
+_Testing Player Failure_
+
+> def test_fail_case(self):
+
+Tests if player dies when expected, and fail screen displays.
+
+> self.app.game_screen.player._lives = 0
+> self.app.game_screen.player.take_damage(100, None)
+> self.update_screen()
+> self.assertEqual(ScreenOption.FAIL, self.app.current_screen)
+
 
 
 ## Player implementation
