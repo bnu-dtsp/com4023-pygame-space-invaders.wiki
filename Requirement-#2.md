@@ -17,6 +17,7 @@ To track the progress of my requirement and collaborate with others, I created i
 - [Add tests for player class](https://github.com/Addy010/Pygame-Space-Invaders/issues/56)
 
 **Closed**
+
 I closed creation of player laser, due to it being a duplicate issue. Due to time constraints, after working on the issue for some time, I decided to remove the feature which necessitated the player collision detection, so I closed the issue. I created the feature removal under 'alter player movement'. I planned to add heart graphics for tracking player lives, instead of a simple text option. However due to time constrains, I decided to remove this feature. Additionally, death graphics was a duplicate issue, as it was covered by the game menu issues.
 - [Create player laser - duplicate issue](https://github.com/Addy010/Pygame-Space-Invaders/issues/19)
 - [Player collision detection - removed feature](https://github.com/Addy010/Pygame-Space-Invaders/issues/40)
@@ -39,7 +40,7 @@ My general implementation plan for player was as follows:
 - Respawn / reset health and lives
 - Add sound affects
 
-For further details on the alien implementation, see here.
+For further details on the alien implementation, see here. CHANGEEGEGEGGE
 
 ## Challenges
 Initially, I implemented bi-directional movement for the player, including normalising speed for diagonal movement. This consumed time, especially when trying to factor in player to barrier collision. This was working, however, I faced issues with preventing player movement past the shield in one direction only. I implemented both collision detection with information of which side of shield was hit by making a new Rect of the intersection, and also based on direction of prior player movement. I could stop player moving, however the most successful option required a large rebound effect, which caused too glitchy an appearance. Other methods attempted caused unexpected player movement. I decided to make the player move only along the x axis, as is in the traditional space invaders game, both due to time constrains and to make the game more authentic to the original. Given as we created code from scratch rather than from a codebase, this decision allowed me more time to work on other features, such as adding sound affects to the player.
