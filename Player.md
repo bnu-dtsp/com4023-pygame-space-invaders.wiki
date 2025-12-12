@@ -25,7 +25,7 @@ classDiagram
     Player --> Shield : "laser target"
     
     %% INTERFACES USED
-}
+
     class DamageableEntity {
       <<protocol>>
       +take_damage()
@@ -115,29 +115,31 @@ The player class is responsible for:
 `take_damage()`
 - Reduces player health.
 - Plays hit sound.
-- If health reaches zero:
-> - Lose a life
-> - Reset health
-> - Plays death sound
-> - If out of lives, switch to FAIL screen
+If health reaches zero:
+- Lose a life
+- Reset health
+- Plays death sound
+- If out of lives, switch to FAIL screen
 
 `play_sound()`
-> - Loads and plays a sound effect
+- Loads and plays a sound effect
 
 `kill()`
-> - Removes player from game
-> - Destroys health bar
+- Removes player from game
+- Destroys health bar
 
 ## Creating an Instance of Player
 To create an instance of player, call the Player class and set values. An example is given below.
-`my_player = Player(`
-    `app=game_app,`
-    `speed=5,`
-    `health=20,`
-    `lives=3,`
-    `damage=10,`
-    `sprite_img="medium.png"`
-`)`
+```
+my_player = Player(
+    app=app,
+    speed=5,
+    health=20,
+    lives=3,
+    damage=10,
+    sprite_img="my_ship_image.png"
+)
+```
 
 ## Future Features
 - Add animations for movement or damage.
