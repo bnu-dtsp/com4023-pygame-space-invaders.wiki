@@ -90,6 +90,27 @@ def __init__(self, app: AppContext, position: Position, moving_right: bool, arra
     super().__init__(app, 40, 5, 0.004, "weak", 0, position, moving_right, array_pos, *groups)
 ```
 
+#### Laser Firing
+The laser firing used random timing. Only the bottom layer of aliens can fire, and the stronger aliens have a higher probability of firing lasers. There is also a modifier applied to this probability so as the number of aliens decreases (from being killed), the probability of firing also increases. This means that the game becomes steadily harder as you progress. The `fire_laser()` method for the aliens is below...
+
+```python
+def fire_laser(self, angle: float) -> None:
+    """
+    Fires a laser from 25px below the alien's position.
+    :param angle: float - the angle of the laser in radians
+    :return:
+    """
+    # Use cooldown to only allow firing a laser to a maximum of once every second
+    if self._laser_cooldown <= 0:
+        from entities.player import Player
+        from entities.shield import Shield
+        new_pos = self.position.copy()
+        new_pos.y += 25
+        laser = Laser(self.app, self, new_pos, self.damage, angle, 10, [Player, Shield])
+        self.app.game_screen.alien_lasers.add(laser)
+        self._laser_cooldown = 30
+```
+
 #### Package Details
 The alien classes have been turned into a package by placing an `__init__.py` file in the `aliens` directory. This file also defines the weak, medium and strong alien classes so that these can be imported all as part of the `aliens` package. For example, this syntax can import all 3 alien types...
 ```python
