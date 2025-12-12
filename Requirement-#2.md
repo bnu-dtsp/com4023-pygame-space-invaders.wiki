@@ -4,7 +4,11 @@ Author: Caitlin
 The defender (player) should be able to shoot multiple bullets continuously. Implement collision detection so that invaders are destroyed when successfully shot by the player, and that the player loses a life and respawns (until run out of lives) when shot by an invader.
 
 ## Implementation Process
-To track the progress of my requirement and collaborate with others, I created issues on the GitHub then worked on separate branches before merging into main. 
+To track the progress of my requirement and collaborate with others, I created issues on the GitHub then worked on separate branches before merging into main. I also have created wiki pages to document and explain all of my code. In short, this includes: 
+- [background file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Background)
+- [star sprite file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Star)
+- [player file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Player)
+- edited general [test file](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Testing) created by @Addy010 to include my player tests. 
 
 ## Issues:
 **Completed issues**
@@ -51,7 +55,7 @@ I personally faced a few challenges, because although I had prior experience wit
 
 I created the original initialisation and background page, which included randomised star generation background for the game. This was later was edited by everyone as our programme and programme requirements grew. This is currently split between the [background file](gui/background.py), and the [star sprite file](entities/star.py).
 
-I created the [player file](assets/player.py), containing information for player class, and the [ship file](assets/ship.py), containing the three subclasses for player. For player unit tests, I created the [test_player_objects file](tests/test_player_objects.py). Additionally, player failure and player success tests I created within the [test_fail_screen file](tests/test_fail_screen.py) and [test_success_screen file](tests/test_success_screen.py), as setting screen is what indicates a player death or success, so was the most relevant and meant the least code repetition to put in this file. For laser code related to my requirement, specifically collision detection from player to alien within the [laser file](entities/laser.py), I worked in pair programming with Addy. I also created the function which plays sound files, which could be used elsewhere.
+I created the [player file](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/player.py), containing information for player class, and the [ship file](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/ship.py), containing the three subclasses for player. For player unit tests, I created the [test_player_objects file](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/tests/test_player_objects.py). Additionally, player failure and player success tests I created within the [test_game_screen file](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/tests/test_game_screen.py), as setting screen is what indicates a player death or success, so was the most relevant and meant the least code repetition to put in this file. For laser code related to my requirement, specifically collision detection from player to alien within the [laser file](https://github.com/Addy010/Pygame-Space-Invaders/blob/main/entities/laser.py), I worked in pair programming with Addy. I also created the function which plays sound files, which could be used elsewhere.
 
 
 ## Attributions
