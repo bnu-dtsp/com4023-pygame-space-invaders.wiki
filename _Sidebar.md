@@ -18,6 +18,7 @@
   * [[Player]]
   * [[Shield]]
   * [[Laser]]
+  * [[Star]]
 * [[Helper Classes]]
   * [[AppContext]]
   * [[AlienDistributor]]
