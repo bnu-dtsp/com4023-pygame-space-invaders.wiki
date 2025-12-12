@@ -24,6 +24,54 @@ I closed creation of player laser, due to it being a duplicate issue. Due to tim
 - [Player lives and death graphics - duplicate and removed feature](https://github.com/Addy010/Pygame-Space-Invaders/issues/51)
 
 ## Testing
+_Unit Testing: Player Class_
+This section documents the automated unit tests written for the Player class. All tests use Python’s built-in unittest framework..
+
+Test File: test_player_objects.py
+
+The test suite ensures that the Player class behaves correctly in terms of:
+- data validation when creating a new instance / object construction integrity
+- movement and firing behaviour
+- health/lives management
+
+_Test Setup_
+
+Before each test, a clean application context is created:
+
+> self.app = AppContext("Test Environment", 500, 200)
+
+Default (“expected normal”) arguments for speed, health, lives, damage, and sprite image are also defined in setUp() for reuse across tests, which helps standardise results.
+
+_Testing Constructor Validation_
+
+```def test_invalid_constructor_args(self):```
+
+The Player class contains validation logic in its property setters to ensure that invalid values (negative numbers, overly high numbers) do not cause unstable behaviour. Invalid speed, health, lives, and damage values are tested.
+
+Expected Behaviour: If a constructor receives invalid arguments, the Player object should automatically set the values to 0, as defined by the property setters.
+
+Example Test
+> speed1 = Player(self.app, -25, ...)
+> self.assertEqual(speed1.speed, 0)
+If speed is set to 0, test passes. Otherwise, test fails. This shows the setter is correctly validating data entry of negative numbers.
+
+_Testing Player Initialization and Death Structure_
+```def test_player_death(self):```
+This test currently verifies initial health assignment and lays groundwork for future tests involving loosing lives, resetting health, and switching to fail screen. Due to location reasons, full player death tests (ie, switching to death screen) is housed within the test_fail_screen.py file.
+
+Example Test
+> player = Player(self.app, self.dSpeed, self.dHealth, ...)
+> self.assertEqual(player.health, self.dHealth)
+
+## Testing Laser Firing and Cooldown
+```def test_player_fire_laser(self):```
+
+Ensures that the Player’s fire_laser() method successfully creates a laser, and also initiates the firing cooldown system. This prevents player from firing at every frame.
+
+Example Test (after instance creation)
+> player.fire_laser(1.5)
+> self.assertGreater(player.laser_cooldown, 0)
+
 
 ## Player implementation
 For the player, I created a player base class. From this I created three sub-classes for different ship types, which would become game modes. This maximised customisability, while reduced code repetition. Additionally, it sorted the code into a more readable format.
