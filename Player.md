@@ -3,7 +3,7 @@
 > Code author: [@ElectroSpirit](https://github.com/ElectroSpirit)
 
 ## Description
-The `Player` class represents each player entity and is the base class for all three of the subclasses `LightShip`, `MediumShip`, `HeavyShip`.
+The `Player` class represents each player entity and is the base class for all three of the subclasses `LightShip`, `MediumShip`, `HeavyShip`. By creating player instances, a fully functioning player with attributes will be available which can then be controlled on screen by the end user, or used in unit tests.
 
 ## Class Diagram
 ```mermaid
