@@ -11,19 +11,16 @@ To track the progress of my requirement and collaborate with others, I created i
 [Game Initialisation and Background](https://github.com/Addy010/Pygame-Space-Invaders/issues/6)
 [Create player class](https://github.com/Addy010/Pygame-Space-Invaders/issues/15)
 [Restricting Player Movement](https://github.com/Addy010/Pygame-Space-Invaders/issues/29)
-
-[Add tests for player class](https://github.com/Addy010/Pygame-Space-Invaders/issues/56)
-[Player lives and death graphics](https://github.com/Addy010/Pygame-Space-Invaders/issues/51)
-[Player shooting sound affects](https://github.com/Addy010/Pygame-Space-Invaders/issues/45)
-[Alter player movement](https://github.com/Addy010/Pygame-Space-Invaders/issues/42)
 [Player take damage](https://github.com/Addy010/Pygame-Space-Invaders/issues/41)
-[Player collision detection](https://github.com/Addy010/Pygame-Space-Invaders/issues/40)
+[Alter player movement - fix](https://github.com/Addy010/Pygame-Space-Invaders/issues/42)
+[Player shooting sound affects](https://github.com/Addy010/Pygame-Space-Invaders/issues/45)
+[Add tests for player class](https://github.com/Addy010/Pygame-Space-Invaders/issues/56)
 
-
-
-** Closed (due to duplication) **
-[Create player laser](https://github.com/Addy010/Pygame-Space-Invaders/issues/19)
-
+**Closed**
+I closed creation of player laser, due to it being a duplicate issue. Due to time constraints, after working on the issue for some time, I decided to remove the feature which necessitated the player collision detection, so I closed the issue. I created the feature removal under 'alter player movement'. I planned to add heart graphics for tracking player lives, instead of a simple text option. However due to time constrains, I decided to remove this feature. Additionally, death graphics was a duplicate issue, as it was covered by the game menu issues.
+[Create player laser - duplicate issue](https://github.com/Addy010/Pygame-Space-Invaders/issues/19)
+[Player collision detection - removed feature](https://github.com/Addy010/Pygame-Space-Invaders/issues/40)
+[Player lives and death graphics - duplicate and removed feature](https://github.com/Addy010/Pygame-Space-Invaders/issues/51)
 
 ## Testing
 
@@ -44,26 +41,25 @@ My general implementation plan for player was as follows:
 
 For further details on the alien implementation, see here.
 
-Closed Issues
-I planned to add heart graphics for tracking player lives, instead of a simple text option. However due to time constrains, I closed this issue. I also closed one or two issues which ended up as duplicated.
-HERE
-
-Challenges
+## Challenges
 Initially, I implemented bi-directional movement for the player, including normalising speed for diagonal movement. This consumed time, especially when trying to factor in player to barrier collision. This was working, however, I faced issues with preventing player movement past the shield in one direction only. I implemented both collision detection with information of which side of shield was hit by making a new Rect of the intersection, and also based on direction of prior player movement. I could stop player moving, however the most successful option required a large rebound effect, which caused too glitchy an appearance. Other methods attempted caused unexpected player movement. I decided to make the player move only along the x axis, as is in the traditional space invaders game, both due to time constrains and to make the game more authentic to the original. Given as we created code from scratch rather than from a codebase, this decision allowed me more time to work on other features, such as adding sound affects to the player.
 
 I personally faced a few challenges, because although I had prior experience with Python and some with pygame, I have no professional or team based experience of best software development practises. As the group members have experience working in a software development team, they were happy to introduce certain features which were new to me. However with their assistance and conducting personal research, I was able to understand more what is included in best practise, and work with some of the features implemented.
 
 
-STUFF
+## STUFF
 
 STARS background
 I created the original initialisation and background page, which later was edited by everyone as our programme and programme requirements grew. Additionally, I created the randomised star background for the game. I created the player file, containing information for player class, and the ship file, containing the three subclasses for player. For player unit tests, I created the test_player_objects file. Additionally, player failure and player success tests I created within the background file, as the background screen EHRHHEHEHE is what indicated a player death or success, so was the most relevant and meant the least code repetition to put in this file. For laser code related to my requirement, specifically collision detection from player to alien, I worked in pair programming with Addy. I also created the function which plays sound files, which could be used elsewhere.
 
 
-Attributions
+## Attributions
 I used the following free, publicly available resources:
 
-player1.png created by [smashicons](https://www.flaticon.com/free-icon/space-invaders_706026?term=space+invaders&page=1&position=5&origin=tag&related_id=706026)/
-Sound Effect for Laser Shooting by [Media_Man_UK](https://pixabay.com/users/media_man_uk-53122485/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=432285) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=432285)/
-Sound Effect for Player Death by <a href="https://pixabay.com/users/soundreality-31074404/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=343683">Jurij</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=343683">Pixabay</a>/
-Sound Effect by <a href="https://pixabay.com/users/freesound_community-46691455/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=103779">freesound_community</a> from <a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=103779">Pixabay</a>/
+player1.png created by [smashicons](https://www.flaticon.com/free-icon/space-invaders_706026?term=space+invaders&page=1&position=5&origin=tag&related_id=706026)
+
+Sound Effect for Laser Shooting by [Media_Man_UK](https://pixabay.com/users/media_man_uk-53122485/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=432285) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=432285)
+
+Sound Effect for Player Death by <a href="https://pixabay.com/users/soundreality-31074404/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=343683">Jurij</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=343683">Pixabay</a>
+
+Sound Effect by for Player Hit by <a href="https://pixabay.com/users/freesound_community-46691455/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=103779">freesound_community</a> from <a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=103779">Pixabay</a>/
