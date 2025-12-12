@@ -30,15 +30,32 @@ classDiagram
       +fire_laser()
     }
     class Player{
-I DUNNO CHECK THIS
+
+- _speed: int                       
+- _health: int                      
+- _lives: int                       
+- _damage: int                      
+- _sprite_img: str                  
+- _laser_cooldown: int 
+                                    
++ app: App                          
++ image: Surface                    
++ rect: Rect                        
++ mask: Mask                        
++ health_bar: HealthBar             
++ laser_cooldown: int               
++ full_health: int  
       
+      +update()
+      +play_sound()
       +take_damage()
       +fire_laser()
+      +kill()
     }
-    class WeakAlien {
+    class LightShip {
     }
-    class MediumAlien {
+    class MediumShip {
     }
-    class StrongAlien {
+    class HeavyShip {
     }
 ```
