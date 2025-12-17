@@ -9,7 +9,7 @@
 
 **[[Application Structure]]**
 
-**[[Testing]]**
+**[[Testing]]**  
 
 **[[Documentation]]**
 * [[Entities]]
@@ -17,6 +17,7 @@
   * [[HealthBar]]
   * [[Player]]
   * [[Shield]]
+    * [[Shield Testing]]
   * [[Laser]]
   * [[Star]]
 * [[Helper Classes]]
