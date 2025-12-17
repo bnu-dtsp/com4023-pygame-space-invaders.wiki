@@ -12,7 +12,7 @@
 - the player loses a life and respawns (until run out of lives) when shot by an alien
 
 # Barriers
-- four green barriers
-- diminish every time they are shot by both the invaders and the defender/player
-
-# Other
+* Creating a green shield
+  - alter the shield size depending on how easy the game mode is
+* Initialise 4 instances of the shields
+* Diminish the shield when the laser collides
