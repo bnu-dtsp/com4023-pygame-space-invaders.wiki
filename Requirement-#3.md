@@ -1,6 +1,7 @@
 > Author: [Lottie Oldroyd](https://github.com/lottieo)
 
-**Requirement:** The four green barriers should diminish every time they are shot by both the invaders and the defender/player.
+# Requirement
+The four green barriers should diminish every time they are shot by both the invaders and the defender/player.
 
 ## Development Process
 
@@ -12,6 +13,13 @@ To approach my requirement, I split the requirement into the following individua
   - alter the shield size depending on how easy the game mode is
 * Initialise 4 instances of the shields
 * Diminish the shield when the laser collides
+
+### Relevant Classes
+[Shield](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Shield)  
+[GameScreen](https://github.com/Addy010/Pygame-Space-Invaders/wiki/GameScreen)  
+[DamageableEntity](https://github.com/Addy010/Pygame-Space-Invaders/wiki/DamageableEntity)  
+[Alien subclasses](https://github.com/Addy010/Pygame-Space-Invaders/wiki/Alien)
+
 
 ### Relevant Commits
 [c21f2c7](https://github.com/Addy010/Pygame-Space-Invaders/commit/c21f2c771ccd0e9bf8a28009bbd9d6ca14f0f430) Add three shields  
