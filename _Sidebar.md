@@ -17,7 +17,6 @@
   * [[HealthBar]]
   * [[Player]]
   * [[Shield]]
-    * [[Shield Testing]]
   * [[Laser]]
   * [[Star]]
 * [[Helper Classes]]
